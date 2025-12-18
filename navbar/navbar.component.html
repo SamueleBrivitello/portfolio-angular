@@ -1,0 +1,41 @@
+<button class="hamburger-menu" (click)="toggleMenu()">
+  <mat-icon>{{ isExpanded ? 'close' : 'menu' }}</mat-icon>
+</button>
+
+<div class="sidebar" [class.expanded]="isExpanded" 
+     (mouseenter)="onMouseEnter()" 
+     (mouseleave)="onMouseLeave()">
+  
+  <div class="logo-container">
+    <img class="logo" src="assets/img/Logo_Samuele_senza_bg.png" alt="Logo">
+    <span class="logo-text" *ngIf="isExpanded"></span>
+  </div>
+
+  <nav class="nav-menu">
+    <a class="nav-item" href="#home-section" (click)="closeMenuOnMobile()">
+      <mat-icon>home</mat-icon>
+      <span class="nav-text" *ngIf="isExpanded">Home</span>
+    </a>
+    
+    <a class="nav-item" href="#aboutMe" (click)="closeMenuOnMobile()">
+      <mat-icon>person</mat-icon>
+      <span class="nav-text" *ngIf="isExpanded">About Me</span>
+    </a>
+    
+    <a class="nav-item" href="#projects" (click)="closeMenuOnMobile()">
+      <mat-icon>work</mat-icon>
+      <span class="nav-text" *ngIf="isExpanded">Projects</span>
+    </a>
+    
+    <a class="nav-item" href="#certifications" (click)="closeMenuOnMobile()">
+      <mat-icon>workspace_premium</mat-icon>
+      <span class="nav-text" *ngIf="isExpanded">Certificazioni</span>
+    </a>
+    
+    <a class="nav-item" href="#contact" (click)="closeMenuOnMobile()">
+      <mat-icon>email</mat-icon>
+      <span class="nav-text" *ngIf="isExpanded">Contact</span>
+    </a>
+  </nav>
+</div>
+

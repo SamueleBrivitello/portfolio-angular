@@ -1,0 +1,139 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 70px;
+  background: transparent;
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  transition: width 0.3s ease;
+  z-index: 1000;
+  overflow: hidden;
+  
+  &.expanded {
+    width: 250px;
+    
+    .logo {
+      width: 100px;
+      height: 100px;
+    }
+  }
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  padding: 0 15px;
+  width: 100%;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  transition: all 0.5s ease;
+}
+
+.logo-text {
+  white-space: nowrap;
+  font-size: 1.2rem;
+  font-weight: bold;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 20px;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  mat-icon {
+    min-width: 24px;
+  }
+  
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    padding-left: 25px;
+  }
+}
+
+.nav-text {
+  white-space: nowrap;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+.hamburger-menu {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background: rgba(10, 10, 26, 0.9);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(10, 10, 26, 1);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 250px;
+    background: rgba(10, 10, 26, 0.98);
+    
+    &.expanded {
+      transform: translateX(0);
+    }
+  }
+  
+  .hamburger-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 220px;
+  }
+}
